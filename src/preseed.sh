@@ -14,8 +14,16 @@ fetch(){
 	docker save ${ref} | tar -xC out/${package}
 }
 
-while read line; do
-	fetch "${line}"
-done < digests.txt
+if [ ! -d "digests" ]; then
+    echo "Error: digests directory not found"
+    exit 1
+fi
+
+for digest_file in digests/*.txt; do
+    while read line; do
+        echo "Processing ${line}"
+        fetch "${line}"
+    done < "$digest_file"
+done
 
 find out -type f -exec touch -d "$date" {} +
