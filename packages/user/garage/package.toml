@@ -1,0 +1,10 @@
+[package]
+name = "garage"
+description = "S3-compatible object store for small self-hosted geo-distributed deployments"
+version = "1.1.0"
+
+[sources.garage]
+hash = "164cb58a00b1da231f881bdc61432afe925776f276c653855a4f9b980fa0cbda"
+format = "tar.gz"
+file = "garage-v{version}.{format}"
+mirrors = [ "https://git.deuxfleurs.fr/Deuxfleurs/garage/archive/v{version}.{format}" ]
