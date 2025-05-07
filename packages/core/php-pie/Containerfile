@@ -1,0 +1,29 @@
+FROM scratch AS build
+ARG VERSION
+
+COPY --from=stagex/core-ca-certificates . /
+COPY --from=stagex/core-curl . /
+COPY --from=stagex/core-openssl . /
+COPY --from=stagex/core-zlib . /
+COPY --from=stagex/core-libxml2 . /
+COPY --from=stagex/core-sqlite3 . /
+COPY --from=stagex/user-argon2 . /
+COPY --from=stagex/user-libiconv . /
+COPY --from=stagex/core-busybox . /
+COPY --from=stagex/core-musl . /
+COPY --from=stagex/core-make . /
+COPY --from=stagex/core-php-zts . /
+COPY --from=stagex/core-php-composer . /
+
+ADD fetch/pie-${VERSION}.tar.gz /
+WORKDIR /pie-${VERSION}
+RUN <<-EOF
+	set -eux
+	composer install --no-dev --prefer-dist --optimize-autoloader
+	mkdir -p /rootfs/usr/lib/php-modules/packages /rootfs/usr/bin
+	cp -a /pie-${VERSION} /rootfs/usr/lib/php-modules/packages/pie
+	ln -s /usr/lib/php-modules/packages/pie/bin/pie /rootfs/usr/bin/pie
+EOF
+
+FROM stagex/core-filesystem AS package
+COPY --from=build /rootfs/ /

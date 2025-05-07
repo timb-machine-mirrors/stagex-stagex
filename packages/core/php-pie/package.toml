@@ -1,0 +1,10 @@
+[package]
+name = "php-pie"
+version = "0.10.0"
+description = "The PHP Installer for Extensions."
+
+[sources.php-pie]
+hash = "472979f07709a5f7055e05235bcfa24457abadd58778f3b65c12991dedc4588f"
+format = "tar.gz"
+file = "pie-{version}.{format}"
+mirrors = [ "https://github.com/php/pie/archive/refs/tags/{version}.{format}", ]
