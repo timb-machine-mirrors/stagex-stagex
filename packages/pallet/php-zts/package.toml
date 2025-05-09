@@ -1,0 +1,3 @@
+[package]
+name = "php-zts"
+description = "Basic PHP runtime with Composer and PIE"

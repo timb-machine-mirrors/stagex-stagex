@@ -1,0 +1,20 @@
+FROM scratch
+
+COPY --from=stagex/pallet-gcc . /
+COPY --from=stagex/core-ca-certificates . /
+COPY --from=stagex/core-curl . /
+COPY --from=stagex/core-openssl . /
+COPY --from=stagex/core-zlib . /
+COPY --from=stagex/core-libxml2 . /
+COPY --from=stagex/core-sqlite3 . /
+COPY --from=stagex/core-busybox . /
+COPY --from=stagex/core-autoconf . /
+COPY --from=stagex/core-perl . /
+COPY --from=stagex/core-make . /
+COPY --from=stagex/user-argon2 . /
+COPY --from=stagex/user-libiconv . /
+COPY --from=stagex/core-php-zts . /
+COPY --from=stagex/core-php-composer . /
+COPY --from=stagex/core-php-pie . /
+
+
