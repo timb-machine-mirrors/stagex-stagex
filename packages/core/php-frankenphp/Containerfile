@@ -1,0 +1,51 @@
+FROM scratch AS build
+ARG VERSION
+
+COPY --from=stagex/pallet-cgo . /
+COPY --from=stagex/core-ca-certificates . /
+COPY --from=stagex/core-curl . /
+COPY --from=stagex/core-openssl . /
+COPY --from=stagex/core-zlib . /
+COPY --from=stagex/core-libxml2 . /
+COPY --from=stagex/core-sqlite3 . /
+COPY --from=stagex/user-argon2 . /
+COPY --from=stagex/user-libiconv . /
+COPY --from=stagex/core-brotli . /
+COPY --from=stagex/core-php-zts . /
+
+ADD fetch/frankenphp-${VERSION}.tar.gz /
+WORKDIR /frankenphp-${VERSION}/caddy/frankenphp
+
+ENV FRANKENPHP_VERSION=${VERSION}
+
+ENV PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
+ENV PHP_CPPFLAGS="$PHP_CFLAGS"
+
+ENV CGO_CFLAGS="-DFRANKENPHP_VERSION=$FRANKENPHP_VERSION $PHP_CFLAGS"
+ENV CGO_CPPFLAGS=$PHP_CPPFLAGS
+
+ENV GOPROXY=https://proxy.golang.org,direct
+ENV GOBIN=/usr/bin
+
+RUN go mod download
+
+RUN --network=none <<-EOF
+	set -eu
+
+	CGO_CFLAGS="$CGO_CFLAGS $(php-config --includes)" \
+	CGO_LDFLAGS="$(php-config --ldflags) $(php-config --libs)" \
+
+	go build \
+		-tags 'nobadger,nomysql,nopgx,nowatcher' \
+		-ldflags "-w -s -extldflags '-Wl,-z,stack-size=0x80000' -X 'github.com/caddyserver/caddy/v2.CustomVersion=FrankenPHP $FRANKENPHP_VERSION'"
+
+	./frankenphp manpage --directory manpages
+	./frankenphp completion bash > completions.bash
+
+	install -Dm755 -t /rootfs/usr/bin frankenphp
+	install -Dm644 -t /rootfs/usr/share/man/man8/ manpages/*.8
+	install -Dm644 completions.bash /rootfs/usr/share/bash-completion/completions/caddy
+EOF
+
+FROM stagex/core-filesystem AS package
+COPY --from=build /rootfs/ /
