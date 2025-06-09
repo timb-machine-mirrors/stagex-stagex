@@ -1,11 +1,11 @@
 [package]
 name = "php-frankenphp"
-version = "1.5.0"
+version = "1.7.0"
 description = "The modern PHP app server"
 license = "MIT"
 
 [sources.php-frankenphp]
-hash = "d3ecfab9a01308d6e194a9b087ec56b5817044eda95b0c2feec4bd78d1ac1d67"
+hash = "3bd0535532f87c55763fa1abd1aed4c2ec2bd4c3e4a492330d73eb17b7bfb1a9"
 format = "tar.gz"
 file = "frankenphp-{version}.{format}"
-mirrors = [ "https://github.com/dunglas/frankenphp/archive/refs/tags/v{version}.{format}" ]
+mirrors = [ "https://github.com/php/frankenphp/archive/refs/tags/v{version}.{format}" ]
