@@ -1,0 +1,61 @@
+FROM stagex/pallet-clang-gnu-busybox AS build
+ARG VERSION
+
+COPY --from=stagex/core-bzip2 . /
+COPY --from=stagex/core-curl . /
+COPY --from=stagex/core-gcc . /
+# COPY --from=stagex/core-gfortan . /
+COPY --from=stagex/core-icu . /
+COPY --from=stagex/user-libdeflate . /
+# COPY --from=stagex/user-libjpeg . /
+# COPY --from=stagex/user-libpng. /
+COPY --from=stagex/core-cmake . /
+COPY --from=stagex/core-musl . /
+# COPY --from=stagex/user-openblas . /
+COPY --from=stagex/core-pcre2 . /
+COPY --from=stagex/core-readline . /
+COPY --from=stagex/core-xz . /
+COPY --from=stagex/core-zlib . /
+COPY --from=stagex/core-perl . /
+COPY --from=stagex/user-libxmu . /
+
+ADD fetch/R-${VERSION}.tar.gz .
+WORKDIR /R-${VERSION}
+
+ENV CFLAGS="${CFLAGS/-Os/-O2}"
+ENV CPPFLAGS="${CPPFLAGS/-Os/-O2}"
+ENV CXXFLAGS="${CXXFLAGS/-Os/-O2}"
+ENV CXXFLAGS="$CXXFLAGS -D__MUSL__"
+
+RUN --network=none <<-EOF
+	set -eux
+	./configure \
+--prefix=/usr \
+		--sysconfdir=/etc/R \
+		--localstatedir=/var \
+		--mandir=/usr/share/man \
+		--libdir=/usr/lib \
+		rdocdir=/usr/share/doc/R \
+		rincludedir=/usr/include/R \
+		rsharedir=/usr/share/R \
+		--disable-nls \
+		--disable-R-shlib \
+		--disable-java \
+		--enable-lto \
+		--without-recommended-packages \
+		# --with-blas=openblas \
+		--without-cairo \
+		--with-ICU \
+		--without-jpeglib \
+		--without-lapack \
+		--without-libpng \
+		--without-libtiff \
+		--without-tcltk \
+		--without-x
+
+	make -j "$(nproc)"
+	make install DESTDIR=/rootfs
+EOF
+
+FROM stagex/core-filesystem AS package
+COPY --from=build /rootfs/ /

@@ -1,0 +1,10 @@
+[package]
+name = "r"
+version = "4.5.0"
+description = "Language and environment for statistical computing https://www.r-project.org/"
+
+[sources.postgresql13]
+hash = "3b33ea113e0d1ddc9793874d5949cec2c7386f66e4abfb1cef9aec22846c3ce1"
+format = "tar.gz"
+file = "R-{version}.{format}"
+mirrors = [ "https://cran.r-project.org/src/base/R-4/R-{version}.{format}",]
