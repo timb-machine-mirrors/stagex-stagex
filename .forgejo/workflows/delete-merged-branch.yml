@@ -1,0 +1,18 @@
+on:
+  pull_request_target:
+    types: [closed]
+
+jobs:
+  action-if:
+    name: Delete branch if PR was merged
+    if: |
+      forgejo.event.pull_request.merged == true
+      && forgejo.event.pull_request.head.repo.owner.name == 'stagex'
+      && !contains(fromJSON('["staging", "main"]'), forgejo.event.pull_request.head.ref)
+    steps:
+      - run: |
+          curl \
+            -X DELETE \
+            -H "Content-Type: application/json" \
+            -H "Authorization: token ${{ secrets.FORGEJO_TOKEN }}" \
+            'https://codeberg.org/api/v1/repos/stagex/stagex/branches/${{ forgejo.event.pull_request.head.ref }}'
