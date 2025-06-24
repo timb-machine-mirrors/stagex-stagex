@@ -5,6 +5,7 @@ on:
 jobs:
   action-if:
     name: Delete branch if PR was merged
+    runs-on: codeberg-tiny-lazy
     if: |
       forgejo.event.pull_request.merged == true
       && forgejo.event.pull_request.head.repo.owner.name == 'stagex'
