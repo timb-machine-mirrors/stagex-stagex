@@ -21,10 +21,12 @@ for filename in glob("out/**/index.json", recursive=True):
         data = json.load(file)
     digest = data["manifests"][0]["digest"].split(":")[1]
 
-    # Get manifest digest from index 
+    # Check if there's another manifest list, if there is go deeper, otherwise return
     with open(f"out/{fullname}/blobs/sha256/{digest}") as file:
       data = json.load(file)
-    digest = data["manifests"][0]["digest"].split(":")[1]
+    if 'manifests' in data:
+      digest = data["manifests"][0]["digest"].split(":")[1]
+
     digests[stage].append((name, digest))
 
 rmtree("digests")
