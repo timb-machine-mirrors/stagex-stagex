@@ -203,6 +203,26 @@ ADD patches/fix-broken-lld.patch .
 ADD fetch/rustc-1.88.0-src.tar.gz .
 RUN ./build 1.88.0 1.87.0 cargo,clippy,rustdoc,rustfmt,rust-demangler no-default-static,fix-broken-lld
 
+ADD fetch/rustc-1.89.0-src.tar.gz .
+RUN ./build 1.89.0 1.88.0
+
+ADD fetch/rustc-1.90.0-src.tar.gz .
+RUN ./build 1.90.0 1.89.0
+
+ADD fetch/rustc-1.91.0-src.tar.gz .
+RUN ./build 1.91.0 1.90.0
+
+ADD fetch/rustc-1.91.1-src.tar.gz .
+RUN ./build 1.91.1 1.91.0
+
+FROM build-script AS build
+COPY --from=stagex/core-llvm . /
+COPY --from=build-llvm20 /rust-1.91.1 /rust-1.91.1
+
+ADD no-default-static.patch .
+ADD fetch/rustc-${VERSION}-src.tar.gz .
+RUN ./build ${VERSION} 1.91.1 cargo,clippy,rustdoc,rustfmt,rust-demangler no-default-static
+
 RUN <<-EOF
 	mv /rust-${VERSION} /rootfs
 	cd /rootfs/usr/lib/rustlib
