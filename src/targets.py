@@ -101,6 +101,10 @@ publish-{stage}-{name}: out/{stage}-{name}/index.json
 \t$(call push-image,quay.io/stagex/{stage}-{name}:sx$(RELEASE))
 \t$(call push-image,quay.io/stagex/{stage}-{name}:latest)
 
+.PHONY: digest-{stage}-{name}
+digest-{stage}-{name}:
+\t cat out/{stage}-{name}/index.json | jq '.manifests[].digest'
+
 """
 
   def __init__(self):
