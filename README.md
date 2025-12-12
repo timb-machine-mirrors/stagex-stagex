@@ -188,7 +188,7 @@ reproducible builds, let alone multiple signed reproduction proofs. In fact,
 some popular distros use a server to blindly sign all contributions from the
 public, which can give a false sense of security to the unassuming user.
 
-We will cover an exhaustive comparison of the supply chain strategies of other
+We provide an exhaustive comparison of the supply chain strategies of other
 package management solutions elsewhere, but while many are pursuing reproducible
 builds, minimalism, or signing, there isn't currently another solution which delivers
 on all of these basic tenets of supply chain security. `stagex` is an attempt to fix
@@ -212,9 +212,9 @@ improvement, but it's not enough for only one individual to build something dete
 as they could be compromised - the real guarantee comes from multiple individuals
 compiling the software using different setups and still getting the same hashes. This
 gives us multiple points of reference, which we can use to figure out if the integrity
-of the software is truly in tact.
+of the software is truly intact.
 
-To develop a further intuition about the distinction between trusting source code
+To develop further intuitions about the distinction between trusting source code
 and trusting what the compiler translates that source code to, you may refer to the
 seminal paper by Ken Thomson, [Reflections on Trusting Trust](https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf)
 
