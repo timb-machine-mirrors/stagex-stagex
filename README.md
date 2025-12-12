@@ -89,14 +89,14 @@ EOF
 ENV RUSTFLAGS="-C target-feature=+crt-static"
 RUN ["cargo", "build", "--release"]
 
-FROM stagex/core-filesystem
+FROM scratch
 COPY --from=build /pattern_matcher/target/release/pattern_matcher /usr/bin/pattern_matcher
 ENTRYPOINT ["/usr/bin/pattern_matcher"]
 ```
 
-Note the difference between the "build" and the final image: `build` has to
-pull the `rust` pallet, which includes just the binaries required to build a
-Rust program, but the final OCI image only contains the statically compiled
+Note the difference between the image "build" used to compile the binary, and the final "FROM scratch" image:
+`build` has to pull the `rust` pallet, which includes just the binaries required to build a
+Rust program, but the final OCI image *only* contains the statically compiled
 Rust binary, and is tiny as a result.
 
 #### Add dependencies using container-native workflows
