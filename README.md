@@ -89,7 +89,7 @@ EOF
 ENV RUSTFLAGS="-C target-feature=+crt-static"
 RUN ["cargo", "build", "--release"]
 
-FROM stagex/core-filesystem AS package
+FROM stagex/core-filesystem
 COPY --from=build /pattern_matcher/target/release/pattern_matcher /usr/bin/pattern_matcher
 ENTRYPOINT ["/usr/bin/pattern_matcher"]
 ```
