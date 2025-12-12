@@ -103,7 +103,7 @@ Rust binary, and is tiny as a result.
 
 Oftentimes, you'll need dependencies that aren't included by default, such as
 `clang` when building crates using Rust's `bindgen` crate. StageX makes adding
-packages super simple. In your `build` phase, add the following line:
+packages super simple. In your `build` stage, add the following line:
 
 ```dockerfile
 COPY --from=stagex/core-clang . /
