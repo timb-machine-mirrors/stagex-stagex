@@ -154,7 +154,7 @@ matches down to the last bit
 * Maintainers sign all package additions/changes
   * Like Gentoo, Debian, Fedora, Guix
 * Reviewers/Reproducers locally build and counter-sign all new binary packages
-  * No one does this, as far as we can tell
+  * As far as we can tell, no one else does this.
 
 ### Minimalism
 
