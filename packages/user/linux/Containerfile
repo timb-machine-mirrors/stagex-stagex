@@ -65,6 +65,10 @@ FROM base AS build-linux-nitro
 ADD nitro.config .config
 RUN build-static
 
+FROM base AS build-linux-sev
+ADD sev.config .config
+RUN build-static
+
 FROM base AS build-gen_initramfs
 RUN --network=none <<-EOF
 	clang usr/gen_init_cpio.c -o usr/gen_init_cpio
@@ -93,6 +97,9 @@ COPY --from=build-linux-guest-net /rootfs/ /
 
 FROM stagex/core-filesystem AS package-linux-nitro
 COPY --from=build-linux-nitro /rootfs/ /
+
+FROM stagex/core-filesystem AS package-linux-sev
+COPY --from=build-linux-sev /rootfs/ /
 
 FROM stagex/core-filesystem AS package-gen_initramfs
 COPY --from=build-gen_initramfs /rootfs/ /
